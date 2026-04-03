@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyTeen 💸</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6a00ff, #ff00cc);
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+button {
+  background: #00ffcc;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💸 MoneyTeen</h1>
+  <p>Как заработать подростку в 2026</p>
+  <button onclick="startQuiz()">Подобрать способ</button>
+</header>
+
+<div id="quiz" class="hidden container">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+</div>
+
+<div id="result" class="hidden container">
+  <h2>🔥 Тебе подходит:</h2>
+  <p id="resultText"></p>
+  <button onclick="location.reload()">Заново</button>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>🎬 Монтаж видео</h3>
+    <p>Заработок: 500–3000 грн</p>
+  </div>
+  <div class="card">
+    <h3>📱 Ведение TikTok</h3>
+    <p>Заработок: от 1000 грн</p>
+  </div>
+  <div class="card">
+    <h3>💻 Фриланс</h3>
+    <p>Заработок: без ограничений</p>
+  </div>
+</div>
+
+<script>
+let step = 0;
+let answers = [];
+
+const questions = [
+  {
+    q: "Сколько тебе лет?",
+    a: ["10-13", "14-16", "17+"]
+  },
+  {
+    q: "У тебя есть?",
+    a: ["Только телефон", "Компьютер"]
+  },
+  {
+    q: "Что хочешь?",
+    a: ["Быстро деньги", "Долго, но больше"]
+  }
+];
+
+function startQuiz() {
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  if (step >= questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("question").innerText = questions[step].q;
+  let answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  questions[step].a.forEach(ans => {
+    let btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = () => {
+      answers.push(ans);
+      step++;
+      showQuestion();
+    };
+    answersDiv.appendChild(btn);
+  });
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  let result = "📱 TikTok или лёгкий онлайн заработок";
+
+  if (answers.includes("Компьютер")) {
+    result = "💻 Фриланс или монтаж видео";
+  }
+
+  document.getElementById("resultText").innerText = result;
+}
+</script>
+
+</body>
+</html>
